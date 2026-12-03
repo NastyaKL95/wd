@@ -51,4 +51,18 @@
     row.addEventListener('mouseenter', () => row.classList.add('is-hot'));
     row.addEventListener('mouseleave', () => row.classList.remove('is-hot'));
   });
+
+  const hero = document.querySelector('.hero');
+  const stage = document.querySelector('.hero-stage');
+  if (hero && stage && window.matchMedia('(pointer:fine)').matches) {
+    hero.addEventListener('pointermove', (event) => {
+      const rect = hero.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / rect.width - 0.5;
+      const y = (event.clientY - rect.top) / rect.height - 0.5;
+      stage.style.transform = `translate3d(${x * 14}px, ${y * 10}px, 0)`;
+    });
+    hero.addEventListener('pointerleave', () => {
+      stage.style.transform = '';
+    });
+  }
 })();

@@ -35,8 +35,8 @@ require __DIR__ . '/includes/header.php';
 
 <section class="section" style="padding-top:1rem;" id="apply">
     <div class="container contact-grid">
-        <article class="panel" data-reveal>
-            <h2>ИТ-Куб Чита</h2>
+        <article class="mission-copy" data-reveal>
+            <h2 class="block-title">ИТ-Куб Чита</h2>
             <p><?= e($config['site_tagline']) ?></p>
             <ul class="contact-list">
                 <li><strong>Адрес:</strong> <?= e($config['address']) ?></li>
@@ -47,8 +47,8 @@ require __DIR__ . '/includes/header.php';
             <p style="margin-top:1.4rem;color:var(--ink-soft);">Группы формируются сейчас — не откладывайте заявку, если хотите начать обучение в ближайшее время.</p>
         </article>
 
-        <article class="panel" data-reveal>
-            <h2>Заявка на обучение</h2>
+        <article class="form-shell" data-reveal>
+            <h2 class="block-title">Заявка на обучение</h2>
             <?php if ($sent): ?>
                 <div class="form-success">Спасибо! Заявка принята. Мы свяжемся с вами по указанному телефону.</div>
             <?php elseif ($error !== ''): ?>

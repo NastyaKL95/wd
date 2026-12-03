@@ -14,24 +14,26 @@ require __DIR__ . '/includes/header.php';
     </div>
 </section>
 
-<section class="section" style="padding-top:1rem;">
+<section class="section section-tight">
     <div class="container">
         <div class="programs-grid programs-grid-detailed">
             <?php foreach ($programs as $program): ?>
                 <article class="program-card" id="<?= e($program['id']) ?>" data-reveal style="--accent: <?= e($program['accent']) ?>;">
-                    <div class="accent-bar"></div>
-                    <h3><?= e($program['title']) ?></h3>
-                    <p><?= e($program['description']) ?></p>
-                    <div class="program-meta">
-                        <?php if (!empty($program['partner'])): ?>
-                            <span class="chip"><?= e($program['partner']) ?></span>
-                        <?php endif; ?>
-                        <?php if (!empty($program['age'])): ?>
-                            <span class="chip">Возраст: <?= e($program['age']) ?></span>
-                        <?php endif; ?>
-                        <?php if (!empty($program['duration'])): ?>
-                            <span class="chip"><?= e($program['duration']) ?></span>
-                        <?php endif; ?>
+                    <div class="accent-bar" aria-hidden="true"></div>
+                    <div>
+                        <h3><?= e($program['title']) ?></h3>
+                        <p><?= e($program['description']) ?></p>
+                        <div class="program-meta">
+                            <?php if (!empty($program['partner'])): ?>
+                                <span class="chip"><?= e($program['partner']) ?></span>
+                            <?php endif; ?>
+                            <?php if (!empty($program['age'])): ?>
+                                <span class="chip">Возраст: <?= e($program['age']) ?></span>
+                            <?php endif; ?>
+                            <?php if (!empty($program['duration'])): ?>
+                                <span class="chip"><?= e($program['duration']) ?></span>
+                            <?php endif; ?>
+                        </div>
                     </div>
                 </article>
             <?php endforeach; ?>
